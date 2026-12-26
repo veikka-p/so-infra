@@ -5,4 +5,4 @@ services:
     restart: unless-stopped
     ports:
       # Host loopback only. Tailscale Serve publishes this internally on the tailnet.
-      - "127.0.0.1:8090:80"
+      - "127.0.0.1:9012:80"
