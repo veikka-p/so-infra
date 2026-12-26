@@ -2,7 +2,7 @@
 
 Yrityssivusto SO Infra Oy:lle: sähköverkostorakentaminen ja maanrakennus Taivalkoskelta.
 
-Sivusto on tarkoitettu ajettavaksi Veikan kotipalvelimella ja julkaistavaksi **vain Tailscale-tailnetissä** (`tailscale serve`). Sitä ei julkaista julkiseen internetiin eikä Tailscale Funnelilla.
+Sivusto on tarkoitettu ajettavaksi Veikan kotipalvelimella ja avattavaksi **Tailscale-tailnetissä** suoraan osoitteesta `http://<tailscale-ip>:9012`. `tailscale serve` on valinnainen HTTPS-vaihtoehto. Sitä ei julkaista julkiseen internetiin eikä Tailscale Funnelilla.
 
 ## Teknologiapino
 
@@ -30,7 +30,7 @@ npm run preview
 
 ## Docker Compose -käyttöönotto
 
-Kontti sidotaan vain palvelimen loopback-osoitteeseen `127.0.0.1:9012`. Portit `4410`, `4412`, `5183` ja `8088` on jätetty vapaiksi, koska ne ovat jo käytössä kotipalvelimella.
+Kontti sidotaan kaikkiin rajapintoihin portissa `9012`. Portit `4410`, `4412`, `5183` ja `8088` on jätetty vapaiksi, koska ne ovat jo käytössä kotipalvelimella.
 
 ```bash
 docker compose up -d --build
@@ -42,15 +42,21 @@ Tarkista, että sivu vastaa paikallisesti:
 curl -I http://127.0.0.1:9012
 ```
 
+Tailnet-laitteilla sivusto aukeaa suoraan osoitteessa:
+
+```text
+http://<tailscale-ip>:9012
+```
+
 Pysäytä palvelu:
 
 ```bash
 docker compose down
 ```
 
-## Tailscale Serve (vain tailnet, ei Funnel)
+## Tailscale Serve (valinnainen HTTPS)
 
-Julkaise sivusto sisäisesti tailnetiin HTTPS-portissa 9012. Älä käytä `tailscale funnel` -komentoa.
+Jos haluat HTTPS:n, julkaise sivusto sisäisesti tailnetiin HTTPS-portissa 9012. Älä käytä `tailscale funnel` -komentoa.
 
 ```bash
 sudo tailscale serve --bg --https=9012 http://127.0.0.1:9012
