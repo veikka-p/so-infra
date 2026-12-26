@@ -30,7 +30,7 @@ npm run preview
 
 ## Docker Compose -käyttöönotto
 
-Kontti sidotaan vain palvelimen loopback-osoitteeseen `127.0.0.1:8090`. Portit `4410`, `4412`, `5183` ja `8088` on jätetty vapaiksi, koska ne ovat jo käytössä kotipalvelimella.
+Kontti sidotaan vain palvelimen loopback-osoitteeseen `127.0.0.1:9012`. Portit `4410`, `4412`, `5183` ja `8088` on jätetty vapaiksi, koska ne ovat jo käytössä kotipalvelimella.
 
 ```bash
 docker compose up -d --build
@@ -39,7 +39,7 @@ docker compose up -d --build
 Tarkista, että sivu vastaa paikallisesti:
 
 ```bash
-curl -I http://127.0.0.1:8090
+curl -I http://127.0.0.1:9012
 ```
 
 Pysäytä palvelu:
@@ -50,10 +50,10 @@ docker compose down
 
 ## Tailscale Serve (vain tailnet, ei Funnel)
 
-Julkaise sivusto sisäisesti tailnetiin HTTPS-portissa 8090. Älä käytä `tailscale funnel` -komentoa.
+Julkaise sivusto sisäisesti tailnetiin HTTPS-portissa 9012. Älä käytä `tailscale funnel` -komentoa.
 
 ```bash
-sudo tailscale serve --bg --https=8090 http://127.0.0.1:8090
+sudo tailscale serve --bg --https=9012 http://127.0.0.1:9012
 ```
 
 Tarkista tila:
@@ -65,13 +65,13 @@ tailscale serve status
 Sivusto näkyy tällöin tailnet-laitteille osoitteessa:
 
 ```text
-https://<palvelimen-tailnet-nimi>:8090
+https://<palvelimen-tailnet-nimi>:9012
 ```
 
 Sammuta Serve tältä HTTPS-portilta:
 
 ```bash
-sudo tailscale serve --https=8090 off
+sudo tailscale serve --https=9012 off
 ```
 
 Jos haluat poistaa kaikki Serve-julkaisut kerralla:
