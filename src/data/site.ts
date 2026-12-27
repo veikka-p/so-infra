@@ -19,34 +19,38 @@ export const navItems = [
   { to: '/yhteystiedot', label: 'Yhteystiedot' },
 ] as const
 
+function publicAsset(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+}
+
 export const photos = [
   {
     id: 'volvo',
-    src: '/photos/01-volvo-ecr235dl-kaapeliauraus.jpg',
+    src: publicAsset('photos/01-volvo-ecr235dl-kaapeliauraus.jpg'),
     filename: '01-volvo-ecr235dl-kaapeliauraus.jpg',
     caption: 'Volvo ECR235DL kaapeliauraustöissä',
   },
   {
     id: 'scania',
-    src: '/photos/02-scania-p420-goldhofer.jpg',
+    src: publicAsset('photos/02-scania-p420-goldhofer.jpg'),
     filename: '02-scania-p420-goldhofer.jpg',
     caption: 'Scania P420 ja Goldhofer-lavetti',
   },
   {
     id: 'cabling',
-    src: '/photos/03-kaapelointityomaa.jpg',
+    src: publicAsset('photos/03-kaapelointityomaa.jpg'),
     filename: '03-kaapelointityomaa.jpg',
     caption: 'Kaapelointityömaa',
   },
   {
     id: 'finished',
-    src: '/photos/04-valmis-maanrakennuskohde.jpg',
+    src: publicAsset('photos/04-valmis-maanrakennuskohde.jpg'),
     filename: '04-valmis-maanrakennuskohde.jpg',
     caption: 'Valmis maanrakennuskohde',
   },
   {
     id: 'terrain',
-    src: '/photos/05-haastavat-maasto-olosuhteet.jpg',
+    src: publicAsset('photos/05-haastavat-maasto-olosuhteet.jpg'),
     filename: '05-haastavat-maasto-olosuhteet.jpg',
     caption: 'Työskentelyä haastavissa maasto-olosuhteissa',
   },

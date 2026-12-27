@@ -2,7 +2,7 @@
 
 Yrityssivusto SO Infra Oy:lle: sähköverkostorakentaminen ja maanrakennus Taivalkoskelta.
 
-Sivusto on tarkoitettu ajettavaksi Veikan kotipalvelimella ja avattavaksi **Tailscale-tailnetissä** suoraan osoitteesta `http://<tailscale-ip>:9012`. `tailscale serve` on valinnainen HTTPS-vaihtoehto. Sitä ei julkaista julkiseen internetiin eikä Tailscale Funnelilla.
+Sivusto on tarkoitettu ajettavaksi Veikan kotipalvelimella ja avattavaksi **Tailscale-tailnetissä** suoraan osoitteesta `http://<tailscale-ip>:9012`. `tailscale serve` on valinnainen HTTPS-vaihtoehto. Älä käytä Tailscale Funnelia. Sama sivusto voidaan julkaista myös GitHub Pagesiin.
 
 ## Teknologiapino
 
@@ -85,6 +85,14 @@ Jos haluat poistaa kaikki Serve-julkaisut kerralla:
 ```bash
 sudo tailscale serve reset
 ```
+
+## GitHub Pages
+
+Sivusto julkaistaan automaattisesti osoitteeseen [https://veikka-p.github.io/so-infra/](https://veikka-p.github.io/so-infra/), kun `main`-haaraan tulee push. Workflow kääntää sivuston polulla `/so-infra/` ja kopioi `index.html`-tiedoston `404.html`-tiedostoksi, jotta suorat URL-osoitteet ja päivitykset toimivat.
+
+Ota GitHub Pages käyttöön kerran: **Settings → Pages → Source: GitHub Actions**. GitHub Free -tilillä repositorion pitää olla julkinen, jotta GitHub Pages toimii.
+
+Docker Compose -käyttöönotto (`/` portissa `9012`) säilyy ennallaan. Paikallinen käännös käyttää oletuksena juuripolkua `/`.
 
 ## Työmaakuvien lisääminen myöhemmin
 
