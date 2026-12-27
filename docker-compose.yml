@@ -4,5 +4,5 @@ services:
     container_name: so-infra
     restart: unless-stopped
     ports:
-      # Host loopback only. Tailscale Serve publishes this internally on the tailnet.
-      - "127.0.0.1:9012:80"
+      # Bind all interfaces so the site is reachable at http://<tailscale-ip>:9012.
+      - "9012:80"
